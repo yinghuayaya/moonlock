@@ -1,0 +1,7 @@
+/.github/
+/.playwright-cli/
+/docs/
+/media/
+/scripts/
+/node_modules/
+/package.json

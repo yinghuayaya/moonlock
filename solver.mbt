@@ -15,30 +15,6 @@ pub struct Report {
   solution : Route
 }
 
-// Parent indices refer to first discoveries, so each reconstructed route is shortest.
-
-///|
-fn route(
-  states : Array[Position],
-  parents : Array[Int32],
-  steps : Array[Char],
-  id : Int32,
-) -> Route {
-  let frames = []
-  let chars : Array[Char] = []
-  let mut cursor = id
-  while cursor >= 0 {
-    frames.push(states[cursor])
-    if parents[cursor] >= 0 {
-      chars.push(steps[cursor])
-    }
-    cursor = parents[cursor]
-  }
-  frames.rev_in_place()
-  chars.rev_in_place()
-  { moves: String::from_array(chars), frames, }
-}
-
 ///|
 fn message(status : String, detail : String) -> String {
   let value : Json = {
@@ -50,82 +26,45 @@ fn message(status : String, detail : String) -> String {
 
 ///|
 fn solve(board : Board, budget : Int32) -> Inspection {
-  let start = initial(board)
-  let states = [start]
-  let parents = [-1]
-  let steps = ['.']
-  let predecessors : Array[Array[Int32]] = [[]]
-  let ids : Map[Position, Int32] = Map([])
-  ids[start] = 0
-  let winners : Array[Int32] = []
-  let mut index = 0
-  while index < states.length() {
-    let here = states[index]
-    if board.cells[here.cell] == 'E' {
-      winners.push(index)
-    }
-    for dir in ['U', 'R', 'D', 'L'] {
-      if advance(board, here, dir) is Some(next) {
-        let dest = match ids.get(next) {
-          Some(id) => id
-          None => {
-            if states.length() >= budget {
-              return SearchLimit(budget)
-            }
-            let id = states.length()
-            ids[next] = id
-            states.push(next)
-            parents.push(index)
-            steps.push(dir)
-            predecessors.push([])
-            id
-          }
+  let result = @reachability.inspect(
+    initial(board),
+    successors=fn(p) {
+      let moves = []
+      for dir in ['U', 'R', 'D', 'L'] {
+        if advance(board, p, dir) is Some(next) {
+          moves.push((dir, next))
         }
-        predecessors[dest].push(index)
       }
-    }
-    index += 1
-  }
-  let win_id = if winners.is_empty() { -1 } else { winners[0] }
-  let can_win = Array::make(states.length(), false)
-  for id in winners {
-    can_win[id] = true
-  }
-  let mut i = 0
-  while i < winners.length() {
-    for parent in predecessors[winners[i]] {
-      if !can_win[parent] {
-        can_win[parent] = true
-        winners.push(parent)
+      moves
+    },
+    is_goal=p => board.cells[p.cell] == 'E',
+    max_states=budget,
+  )
+  match result {
+    Err(_) => SearchLimit(budget)
+    Ok(r) => {
+      let status = match r.verdict() {
+        AllCanFinish => "safe"
+        CanGetStuck => "risk"
+        CannotFinish => "impossible"
       }
-    }
-    i += 1
-  }
-  let mut trapped = 0
-  let mut first_trap = -1
-  for id, winning in can_win {
-    if !winning {
-      trapped += 1
-      if first_trap == -1 {
-        first_trap = id
-      }
+      Complete({
+        status,
+        states: r.state_count,
+        trapped: r.trapped_count,
+        witness: level_route(r.counterexample),
+        solution: level_route(r.solution),
+      })
     }
   }
-  let status = if win_id == -1 {
-    "impossible"
-  } else if trapped > 0 {
-    "risk"
-  } else {
-    "safe"
+}
+
+///|
+fn level_route(path : @reachability.Trace[Position, Char]?) -> Route {
+  match path {
+    None => { moves: "", frames: [], }
+    Some(t) => { moves: String::from_array(t.actions), frames: t.states, }
   }
-  let report : Report = {
-    status,
-    states: states.length(),
-    trapped,
-    witness: route(states, parents, steps, first_trap),
-    solution: route(states, parents, steps, win_id),
-  }
-  Complete(report)
 }
 
 ///|

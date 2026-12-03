@@ -1,0 +1,43 @@
+.brand img {
+  image-rendering: pixelated;
+}
+.wizard-page {
+  padding: 2rem 1.5rem 2.25rem;
+  background: var(--dark);
+  color: var(--paper);
+}
+.wizard-page h3 {
+  font-size: 1.65rem;
+  margin: 0;
+}
+.wizard-page p {
+  line-height: 1.7;
+  color: #d4e3d8;
+}
+.wizard-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.wizard-actions button {
+  background: var(--mint);
+}
+#route {
+  padding-inline-start: 1.7rem;
+}
+#route li {
+  margin: 0.4rem 0;
+}
+#route button {
+  text-align: left;
+}
+.trace p,
+#history {
+  line-height: 1.6;
+}
+#history {
+  overflow-wrap: anywhere;
+}
+.guide a {
+  color: var(--ink);
+}

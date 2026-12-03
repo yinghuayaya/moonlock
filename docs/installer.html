@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>安装向导 · Moonlock 状态可达性测试库</title>
+    <link rel="icon" href="key.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="installer.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="key.png" alt="" width="26" height="26" />Moonlock
+      </div>
+      <a href="./">打开关卡示例</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>安装向导</h1>
+          <p>重现一条无法完成安装的操作路线，切换修复规则，再试一次。</p>
+        </div>
+      </div>
+      <div class="layout">
+        <section class="workbench" aria-label="交互式安装向导">
+          <div class="bench-head">
+            <h2>模拟安装</h2>
+            <label
+              ><input id="fixed" type="checkbox" />
+              修复快速安装的路径校验</label
+            >
+          </div>
+          <div class="wizard-page" aria-live="polite">
+            <h3 id="page-title"></h3>
+            <p id="page-detail"></p>
+            <div id="actions" class="wizard-actions"></div>
+          </div>
+          <div class="tools">
+            <h2>你的操作</h2>
+            <p id="history"></p>
+            <button id="restart">返回起点</button>
+          </div>
+        </section>
+        <aside aria-label="可达性检查">
+          <div class="panel-head"><h2>模型检查结果</h2></div>
+          <div id="verdict" aria-live="polite">
+            <h3 id="headline"></h3>
+            <p id="detail"></p>
+          </div>
+          <div class="metrics">
+            <div><strong id="states"></strong><span>可达状态</span></div>
+            <div><strong id="trapped"></strong><span>卡死状态</span></div>
+          </div>
+          <div class="trace">
+            <h2 id="route-title"></h2>
+            <p>点选一步，向导会回放到该位置。</p>
+            <ol id="route"></ol>
+            <button id="replay" class="primary"></button>
+          </div>
+        </aside>
+      </div>
+      <details class="guide">
+        <summary>测试用例如何接入？</summary>
+        <p>
+          这个向导与关卡共用同一个搜索库。向导提供起始页、页面操作和完成条件，最短反例由引擎计算。自动化测试对修复后的模型调用
+          <code>assert_finishable</code>，覆盖每个可达状态。
+        </p>
+        <a
+          href="https://github.com/yinghuayaya/moonlock/tree/main/examples/installer"
+          >查看模型和回归测试</a
+        >
+      </details>
+    </main>
+    <script type="module" src="installer.mjs"></script>
+  </body>
+</html>

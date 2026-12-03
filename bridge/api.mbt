@@ -9,3 +9,15 @@ pub fn analyze(source : String) -> String {
 pub fn walk(source : String, moves : String) -> String {
   @moonlock.walk(source, moves)
 }
+
+///|
+#export_name("inspectInstaller")
+pub fn inspect_installer(repaired : Bool) -> String {
+  @installer.diagnose(repaired)
+}
+
+///|
+#export_name("replayInstaller")
+pub fn replay_installer(repaired : Bool, moves : String) -> String {
+  @installer.replay(repaired, moves)
+}

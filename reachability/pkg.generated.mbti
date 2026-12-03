@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yinghuayaya/moonlock/reachability"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn[S : Hash + Eq, A : @debug.Debug] assert_finishable(S, successors~ : (S) -> Array[(A, S)], is_goal~ : (S) -> Bool, max_states? : Int32, max_transitions? : Int32) -> Unit raise
+
+pub fn[S : Hash + Eq, A] inspect(S, successors~ : (S) -> Array[(A, S)], is_goal~ : (S) -> Bool, max_states? : Int32, max_transitions? : Int32) -> Result[Report[S, A], Limit]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Limit {
+  StateLimit(Int32)
+  TransitionLimit(Int32)
+  InvalidLimits
+}
+
+#derive(@debug.Debug)
+pub struct Report[S, A] {
+  state_count : Int32
+  transition_count : Int32
+  trapped_count : Int32
+  solution : Trace[S, A]?
+  counterexample : Trace[S, A]?
+}
+pub fn[S, A] Report::verdict(Self[S, A]) -> Verdict
+
+#derive(@debug.Debug)
+pub struct Trace[S, A] {
+  states : Array[S]
+  actions : Array[A]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Verdict {
+  AllCanFinish
+  CanGetStuck
+  CannotFinish
+}
+
+// Type aliases
+
+// Traits

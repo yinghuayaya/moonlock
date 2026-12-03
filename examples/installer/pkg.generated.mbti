@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yinghuayaya/moonlock/examples/installer"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn diagnose(Bool) -> String
+
+pub fn initial() -> Page
+
+pub fn is_goal(Page) -> Bool
+
+pub fn replay(Bool, String) -> String
+
+pub fn successors(Page, repaired~ : Bool) -> Array[(Action, Page)]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Action {
+  ChooseCustom
+  ChooseQuick
+  Back
+  SaveSettings
+  SkipSettings
+  Install
+  OpenHelp
+  CloseHelp
+}
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum Page {
+  Choose(custom_path_required~ : Bool)
+  Custom
+  Quick(custom_path_required~ : Bool)
+  Review(ready~ : Bool)
+  Help(ready~ : Bool)
+  Installed
+}
+
+// Type aliases
+
+// Traits
