@@ -1,13 +1,13 @@
 ///|
 #derive(ToJson)
-priv struct Route {
+pub struct Route {
   moves : String
   frames : Array[Position]
 }
 
 ///|
 #derive(ToJson)
-priv struct Report {
+pub struct Report {
   status : String
   states : Int32
   trapped : Int32
@@ -49,7 +49,7 @@ fn message(status : String, detail : String) -> String {
 }
 
 ///|
-fn solve(board : Board, budget : Int32) -> String {
+fn solve(board : Board, budget : Int32) -> Inspection {
   let start = initial(board)
   let states = [start]
   let parents = [-1]
@@ -70,10 +70,7 @@ fn solve(board : Board, budget : Int32) -> String {
           Some(id) => id
           None => {
             if states.length() >= budget {
-              return message(
-                "limit",
-                "状态超过 \{budget} 个，无法完成证明。请减少物件或缩小地图。",
-              )
+              return SearchLimit(budget)
             }
             let id = states.length()
             ids[next] = id
@@ -128,14 +125,14 @@ fn solve(board : Board, budget : Int32) -> String {
     witness: route(states, parents, steps, first_trap),
     solution: route(states, parents, steps, win_id),
   }
-  @json.ToJson::to_json(report).stringify()
+  Complete(report)
 }
 
 ///|
-/// Analyze a rectangular ASCII level and return a JSON verdict with shortest routes.
-pub fn analyze(source : String) -> String {
+/// Analyze an ASCII level and return its typed verdict and shortest routes.
+pub fn inspect_level(source : String) -> Inspection {
   let board = read_board(source) catch {
-    Invalid(detail) => return message("invalid", detail)
+    Invalid(detail) => return InvalidLevel(detail)
   }
   solve(board, 40000)
 }

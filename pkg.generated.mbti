@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yinghuayaya/moonlock"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn analyze(String) -> String
+
+pub fn inspect_level(String) -> Inspection
+
+pub fn walk(String, String) -> String
+
+// Errors
+
+// Types and methods
+pub(all) enum Inspection {
+  Complete(Report)
+  InvalidLevel(String)
+  SearchLimit(Int32)
+}
+
+#derive(Eq, Hash, @json.ToJson)
+pub struct Position {
+  cell : Int32
+  keys : Int32
+  used : Int32
+}
+
+#derive(@json.ToJson)
+pub struct Report {
+  status : String
+  states : Int32
+  trapped : Int32
+  witness : Route
+  solution : Route
+}
+
+#derive(@json.ToJson)
+pub struct Route {
+  moves : String
+  frames : Array[Position]
+}
+
+// Type aliases
+
+// Traits

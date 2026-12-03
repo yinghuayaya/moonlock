@@ -9,7 +9,7 @@ priv struct Board {
 
 ///|
 #derive(Eq, Hash, ToJson)
-priv struct Position {
+pub struct Position {
   cell : Int32
   keys : Int32
   used : Int32

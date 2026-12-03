@@ -60,10 +60,7 @@ test "invalid input and incomplete search cannot return a safety verdict" {
       @json.parse(analyze(bad)) is { "status": String("invalid"), .. },
     )
   }
-  assert_true(
-    @json.parse(solve(read_board("S.E"), 2))
-    is { "status": String("limit"), .. },
-  )
+  assert_true(solve(read_board("S.E"), 2) is SearchLimit(2))
 }
 
 ///|

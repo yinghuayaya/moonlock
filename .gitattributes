@@ -1,0 +1,4 @@
+*.mbt text eol=lf
+*.mjs text eol=lf
+docs/engine.mjs linguist-generated=true
+docs/examples.mjs linguist-generated=true
