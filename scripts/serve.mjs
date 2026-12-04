@@ -8,13 +8,14 @@ const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
   ".png": "image/png",
 };
 const port = Number(process.env.PORT || 0);
 const server = http.createServer(async (req, res) => {
   const pathname = new URL(req.url, "http://localhost").pathname;
   const file = pathname === "/" ? "index.html" : pathname.slice(1);
-  if (!/^[\w.-]+$/.test(file) || !types[extname(file)]) {
+  if (!(/^[\w.-]+$/.test(file) || /^models\/[\w-]+\.json$/.test(file)) || !types[extname(file)]) {
     res.writeHead(404).end();
     return;
   }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>审批流程检查 · Moonlock</title>
+  <link rel="icon" href="key.png">
+  <link rel="stylesheet" href="style.css">
+  <style>.flow-path{padding-inline-start:1.6rem;overflow-wrap:anywhere}.flow-path li{padding:.25rem 0}.result{overflow-wrap:anywhere}#model{line-height:1.5} [hidden]{display:none!important}</style>
+</head>
+<body>
+  <header><div class="brand">Moonlock</div><nav aria-label="示例"><a href="./">钥匙关卡</a><a href="installer.html">安装向导</a></nav></header>
+  <main>
+    <div class="intro"><div><h1>审批流程检查</h1><p>申请退回后还能通过吗？比较两份审批规则，也可以粘贴自己的状态模型。</p></div></div>
+    <div class="layout">
+      <section class="workbench" aria-label="模型编辑器">
+        <div class="bench-head"><div><label for="preset">示例规则</label>
+          <select id="preset"><option value="approval">重新提交时遗漏评审人</option><option value="approval-fixed">重新提交时恢复评审人</option></select></div></div>
+        <div class="tools"><label for="model">工作流 JSON</label>
+          <textarea id="model" rows="14" spellcheck="false"></textarea>
+          <p>每条转移依次填写操作和目标状态。进入任一目标即结束。</p>
+          <button id="check" class="primary">检查模型</button>
+        </div>
+      </section>
+      <aside class="result" aria-label="分析结果">
+        <div class="panel-head"><h2>检查结果</h2></div>
+        <div class="tools" role="status"><strong id="summary"></strong><p id="counts"></p></div>
+        <div id="paths" class="trace" hidden></div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="workflow.mjs"></script>
+</body>
+</html>

@@ -516,3 +516,10 @@ textarea {
     margin-top: 1rem;
   }
 }
+
+header nav {
+  gap: 1rem;
+  padding: 0;
+  background: transparent;
+  flex-wrap: wrap;
+}

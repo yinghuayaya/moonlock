@@ -49,7 +49,7 @@ moon work init myapp moonlock
 | --- | --- | --- |
 | [钥匙关卡](https://yinghuayaya.github.io/moonlock/) | 先花掉唯一的钥匙开宝箱，出口的锁门永远打不开 | 默认图 108 个可达状态，31 个卡死，最短反例 10 步。改成补给箱后 0 个卡死 |
 | [安装向导](https://yinghuayaya.github.io/moonlock/installer.html) | 自定义安装 → 返回 → 快速安装 → 跳过配置。此时用户只能在确认页与帮助页之间来回切换 | 10 个可达状态，2 个卡死。切换模式时清除过期的配置要求，7 个可达状态全部能完成 |
-| [申请审批](docs/models/approval.json) | 流程维护者检查退回修改后的申请能否再次审批。依次提交、退回修改、重新提交后，申请丢失评审人，只能添加备注 | 错误模型 5 个可达状态，2 个卡死。最短反例停在第 2 步「退回修改」，此时后续所有操作都无法通向通过；[修复模型](docs/models/approval-fixed.json)将重新提交的申请交回评审，4 个可达状态都能完成 |
+| [申请审批](https://yinghuayaya.github.io/moonlock/workflow.html) | 流程维护者检查退回修改后的申请能否再次审批。依次提交、退回修改、重新提交后，申请丢失评审人，只能添加备注 | 错误模型 5 个可达状态，2 个卡死。最短反例停在第 2 步「退回修改」，此时后续所有操作都无法通向通过；[修复模型](docs/models/approval-fixed.json)将重新提交的申请交回评审，4 个可达状态都能完成 |
 
 在仓库根目录运行 `node scripts/check-flow.mjs docs/models/approval.json` 可查看审批反例的状态和操作序列，进程退出码为 1。改用 `approval-fixed.json` 后退出码为 0。[命令行回归测试](scripts/verify-flow.mjs)对照两份模型逐步重放报告中的路线。
 
