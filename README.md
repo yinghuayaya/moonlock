@@ -2,7 +2,7 @@
 
 **从每一个可达状态出发，用户都还有办法完成任务吗？** 给 Moonlock 一个初始状态、一个返回合法操作及后继状态的函数，以及一个目标条件，就能在 `moon test` 中检查这个问题。检查失败时可得到到达卡死状态的最短操作序列。核心库适用于可穷举的有限状态模型，仅依赖 MoonBit 标准库。
 
-[关卡编辑器](https://yinghuayaya.github.io/moonlock/) · [交互式安装向导](https://yinghuayaya.github.io/moonlock/installer.html) · [公开 API](reachability/pkg.generated.mbti) · [测试代码](reachability/search_test.mbt)
+[关卡编辑器](https://yinghuayaya.github.io/moonlock/) · [交互式安装向导](https://yinghuayaya.github.io/moonlock/installer.html) · [审批流程检查](https://yinghuayaya.github.io/moonlock/workflow.html) · [公开 API](reachability/pkg.generated.mbti) · [测试代码](reachability/search_test.mbt)
 
 ## 把检查放进你的测试
 
@@ -32,16 +32,18 @@ test "重试后仍然可以完成" {
 
 若给步骤 1 再加一个操作 `("跳过配置", 3)`，状态 3 没有出路，断言会失败并给出 `["继续", "跳过配置"]`。实际代码可直接用自己的枚举、结构体和状态转移函数。状态需要实现 `Hash + Eq`；断言还要求操作实现 `Debug`，便于在测试输出中显示操作。
 
-## 接入 v0.2.0 源码包
+## 安装 v0.3.0
 
-已有项目可以通过 MoonBit 工作区使用 GitHub 上的固定版本。在一个父目录下放置自己的模块 `myapp/` 与本库：
+在自己模块的目录执行 `moon add yinghuayaya/moonlock@0.3.0`，然后使用上面的包导入与测试。[Mooncakes 模块](https://mooncakes.io/docs/yinghuayaya/moonlock@0.3.0) 提供版本与公开接口。
+
+需要离线工作区时也可以使用 GitHub 上的固定版本。在一个父目录下放置自己的模块 `myapp/` 与本库：
 
 ```sh
-git clone --branch v0.2.0 --depth 1 https://github.com/yinghuayaya/moonlock.git
+git clone --branch v0.3.0 --depth 1 https://github.com/yinghuayaya/moonlock.git
 moon work init myapp moonlock
 ```
 
-在 `myapp/moon.mod` 的模块依赖中加入 `import { "yinghuayaya/moonlock@0.2.0" }`，在调用包的 `moon.pkg` 导入 `yinghuayaya/moonlock/reachability`，然后在父目录运行 `moon test`。已有 `moon.work` 时用 `moon work use` 加入成员。也可以从 [GitHub Release](https://github.com/yinghuayaya/moonlock/releases/tag/v0.2.0) 下载 MoonBit 模块压缩包，解压到 `moonlock/`，按同样方式接入。已安装工具链后，工作区方式可以离线运行。
+在 `myapp/moon.mod` 的模块依赖中加入 `import { "yinghuayaya/moonlock@0.3.0" }`，在调用包的 `moon.pkg` 导入 `yinghuayaya/moonlock/reachability`，然后在父目录运行 `moon test`。已有 `moon.work` 时用 `moon work use` 加入成员。也可以从 [GitHub Release](https://github.com/yinghuayaya/moonlock/releases/tag/v0.3.0) 下载 MoonBit 模块压缩包，解压到 `moonlock/`，按同样方式接入。已安装工具链后，工作区方式可以离线运行。
 
 ## 三个可运行的使用场景
 
@@ -49,18 +51,19 @@ moon work init myapp moonlock
 | --- | --- | --- |
 | [钥匙关卡](https://yinghuayaya.github.io/moonlock/) | 先花掉唯一的钥匙开宝箱，出口的锁门永远打不开 | 默认图 108 个可达状态，31 个卡死，最短反例 10 步。改成补给箱后 0 个卡死 |
 | [安装向导](https://yinghuayaya.github.io/moonlock/installer.html) | 自定义安装 → 返回 → 快速安装 → 跳过配置。此时用户只能在确认页与帮助页之间来回切换 | 10 个可达状态，2 个卡死。切换模式时清除过期的配置要求，7 个可达状态全部能完成 |
-| [申请审批](https://yinghuayaya.github.io/moonlock/workflow.html) | 流程维护者检查退回修改后的申请能否再次审批。依次提交、退回修改、重新提交后，申请丢失评审人，只能添加备注 | 错误模型 5 个可达状态，2 个卡死。最短反例停在第 2 步「退回修改」，此时后续所有操作都无法通向通过；[修复模型](docs/models/approval-fixed.json)将重新提交的申请交回评审，4 个可达状态都能完成 |
+| [申请审批](https://yinghuayaya.github.io/moonlock/workflow.html) | 流程维护者检查退回修改后的申请能否再次审批。依次提交、退回修改、重新提交后，申请丢失评审人，只能添加备注 | 错误模型 5 个可达状态，2 个卡死。最短反例停在第 2 步「退回修改」，此时后续所有操作都无法通向通过；[修复模型](https://github.com/yinghuayaya/moonlock/blob/main/docs/models/approval-fixed.json)将重新提交的申请交回评审，4 个可达状态都能完成 |
 
 在仓库根目录运行 `node scripts/check-flow.mjs docs/models/approval.json` 可查看审批反例的状态和操作序列，进程退出码为 1。改用 `approval-fixed.json` 后退出码为 0。[命令行回归测试](scripts/verify-flow.mjs)对照两份模型逐步重放报告中的路线。
 
-向导可以手动操作、逐步回放和切换修复规则。它的状态是页面与校验标志，操作是按钮事件。关卡的状态是位置、钥匙与已使用物件，操作是移动。两个调用方都使用同一个泛型搜索。可分别查看[关卡适配代码](solver.mbt)、[向导转移规则](examples/installer/model.mbt)和[向导回归测试](examples/installer/installer_test.mbt)。
+向导可以手动操作、逐步回放和切换修复规则。它的状态是页面与校验标志，操作是按钮事件。关卡的状态是位置、钥匙与已使用物件，操作是移动。这三个调用方都使用同一个泛型搜索。审批流程使用状态名称与有序的操作列表。可分别查看[关卡适配代码](solver.mbt)、[向导转移规则](examples/installer/model.mbt)和[向导回归测试](examples/installer/installer_test.mbt)。
 
 ## 结果、边界和复杂度
 
 - `inspect` 返回 `Ok(report)` 或 `Err(limit)`。报告含可达状态数、已枚举转移数、卡死状态数、最短完成路线和最短反例。每条路线同时保留操作和状态，便于逐步重放。
 - `report.verdict()` 区分 `AllCanFinish`（每个可达状态仍有完成路线）、`CanGetStuck`（一部分走法会卡死）和 `CannotFinish`（起点就无解）。起点即目标或起点就无解时，相应路线长度为零，仍包含起始状态。
+- 规则变更后可用 `validate_trace` 检查保存的见证路线是否仍可重放。遇到失效的转移会返回最早的操作下标。
 - 第一次抵达任一目标就结束本次执行。遇到循环时，只要循环中的每个状态都还有出路，就通过检查。结论只覆盖调用方描述的操作和状态。所有会影响后继行为的信息都应纳入状态相等性判断；用作哈希键的状态应保持不可变。
-- 路线以操作数计长。等长时按 `successors` 给出的顺序选取。默认上限为 40,000 个状态、160,000 条边，可以用 `max_states`、`max_transitions` 覆盖。超出上限会返回明确的未完成结果，测试断言也会失败。回调本身必须返回有限的后继列表。
+- 路线以操作数计长。等长时按 `successors` 给出的顺序选取。默认上限为 40,000 个状态、160,000 条边，可以用 `max_states`、`max_transitions` 覆盖。超出上限会返回明确的未完成结果，测试断言也会失败。后继数量大时可用 `inspect_iter` 按需枚举，超过边数预算时停止读取。
 - 正向广度优先搜索记录首次发现的前驱，再从所有可达目标沿反向边标记仍可完成的状态。在状态哈希及比较为常数开销时，图遍历的时间与空间均为 O(V + E)。状态数可能随独立变量数量呈指数增长。
 
 ## 运行与验证
@@ -75,7 +78,7 @@ node scripts/verify-demo.mjs
 npm start
 ```
 
-打开终端显示的地址即可运行关卡和安装向导。已有的地图文本、`inspect_level`、浏览器的 `analyze` / `walk` 和命令行入口保持兼容。地图符号和编辑说明见[关卡使用手册](GAME.md)。
+打开终端显示的地址即可运行关卡、安装向导和审批流程检查。已有的地图文本、`inspect_level`、浏览器的 `analyze` / `walk` 和命令行入口保持兼容。地图符号和编辑说明见[关卡使用手册](GAME.md)。
 
 测试涵盖全部 512 张三节点有向图及其 8 种目标集合，共 4,096 组模型。独立的 Floyd–Warshall 算法核对精确状态数、转移数、卡死数和最短路径长度；每条返回路线还会检查动作与端点。另有 216 张自动生成的钥匙地图与游戏专用参考实现交叉验证。所有输入都可以自行生成。
 
