@@ -10,6 +10,8 @@ pub fn[S : Hash + Eq, A : @debug.Debug] assert_finishable(S, successors~ : (S) -
 
 pub fn[S : Hash + Eq, A] inspect(S, successors~ : (S) -> Array[(A, S)], is_goal~ : (S) -> Bool, max_states? : Int32, max_transitions? : Int32) -> Result[Report[S, A], Limit]
 
+pub fn[S : Hash + Eq, A] inspect_iter(S, successors~ : (S) -> Iter[(A, S)], is_goal~ : (S) -> Bool, max_states? : Int32, max_transitions? : Int32) -> Result[Report[S, A], Limit]
+
 // Errors
 
 // Types and methods

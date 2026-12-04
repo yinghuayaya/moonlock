@@ -362,35 +362,35 @@ var _M0MPB4Iter4nextN6constrS447GUsRPC14json4JsonEE = 0;
 var _M0MPB4Iter4nextN6constrS448GUsRPC14json4JsonEE = 0;
 var _M0MPB4Iter4nextN6constrS471GcE = 0;
 var _M0MPB4Iter4nextN6constrS472GcE = 0;
-var _M0MPB4Iter4IterN6constrS489GUsRPC14json4JsonEE = 0;
-var _M0MPB4Iter4IterN6constrS507GcE = 0;
-var _M0FP411yinghuayaya8moonlock8examples9installer7initialN6constrS1761 = new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Choose(false);
-var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1780 = { _0: 99, _1: "自定义安装" };
-var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1781 = { _0: 113, _1: "快速安装" };
-var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1782 = { _0: 98, _1: "返回" };
-var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1783 = { _0: 115, _1: "保存配置" };
-var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1784 = { _0: 107, _1: "跳过配置" };
-var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1785 = { _0: 105, _1: "开始安装" };
-var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1786 = { _0: 104, _1: "查看帮助" };
-var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1787 = { _0: 114, _1: "回到确认页" };
-var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1789 = { _0: "选择安装方式", _1: "快速安装使用默认设置；自定义安装允许指定路径。" };
-var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1790 = { _0: "自定义配置", _1: "可以保存安装路径，也可以返回重选安装方式。" };
-var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1791 = { _0: "快速配置", _1: "可以使用默认值跳过配置，也可以手动保存设置。" };
-var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1792 = { _0: "确认安装", _1: "配置校验通过，可以开始安装。" };
-var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1793 = { _0: "确认安装", _1: "路径校验仍在等待自定义配置。只剩帮助按钮可用。" };
-var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1794 = { _0: "安装帮助", _1: "查看帮助后可以回到确认页。" };
-var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1795 = { _0: "安装完成", _1: "已抵达这个流程的目标状态。" };
-var _M0MPC16string6String4trimN6recordS978 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
-var _M0MPC16string10StringView4findN6constrS666 = 0;
-var _M0MPC16string10StringView9trim__endN6recordS971 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
-var _M0FP211yinghuayaya8moonlock11read__boardN6recordS1669 = new _M0TPC16string10StringView("\n", 0, 1);
+var _M0MPB4Iter4IterN6constrS497GUsRPC14json4JsonEE = 0;
+var _M0MPB4Iter4IterN6constrS515GcE = 0;
+var _M0FP411yinghuayaya8moonlock8examples9installer7initialN6constrS1790 = new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Choose(false);
+var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1809 = { _0: 99, _1: "自定义安装" };
+var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1810 = { _0: 113, _1: "快速安装" };
+var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1811 = { _0: 98, _1: "返回" };
+var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1812 = { _0: 115, _1: "保存配置" };
+var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1813 = { _0: 107, _1: "跳过配置" };
+var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1814 = { _0: 105, _1: "开始安装" };
+var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1815 = { _0: 104, _1: "查看帮助" };
+var _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1816 = { _0: 114, _1: "回到确认页" };
+var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1818 = { _0: "选择安装方式", _1: "快速安装使用默认设置；自定义安装允许指定路径。" };
+var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1819 = { _0: "自定义配置", _1: "可以保存安装路径，也可以返回重选安装方式。" };
+var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1820 = { _0: "快速配置", _1: "可以使用默认值跳过配置，也可以手动保存设置。" };
+var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1821 = { _0: "确认安装", _1: "配置校验通过，可以开始安装。" };
+var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1822 = { _0: "确认安装", _1: "路径校验仍在等待自定义配置。只剩帮助按钮可用。" };
+var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1823 = { _0: "安装帮助", _1: "查看帮助后可以回到确认页。" };
+var _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1824 = { _0: "安装完成", _1: "已抵达这个流程的目标状态。" };
+var _M0MPC16string6String4trimN6recordS992 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
+var _M0MPC16string10StringView4findN6constrS680 = 0;
+var _M0MPC16string10StringView9trim__endN6recordS985 = new _M0TPC16string10StringView("\t\n\r ", 0, 4);
+var _M0FP211yinghuayaya8moonlock11read__boardN6recordS1698 = new _M0TPC16string10StringView("\n", 0, 1);
 var _M0FPB4seed = _M0FPB12random__seed();
-var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1763 = new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Choose(true);
-var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1764 = { _0: 2, _1: _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1763 };
-var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1765 = new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Review(true);
-var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1766 = { _0: 3, _1: _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1765 };
-var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1767 = new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Review(true);
-var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1768 = { _0: 3, _1: _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1767 };
+var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1792 = new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Choose(true);
+var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1793 = { _0: 2, _1: _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1792 };
+var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1794 = new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Review(true);
+var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1795 = { _0: 3, _1: _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1794 };
+var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1796 = new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Review(true);
+var _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1797 = { _0: 3, _1: _M0FP411yinghuayaya8moonlock8examples9installer10successorsN6constrS1796 };
 function _M0MPC16string10StringView12unsafe__view(self, start, end) {
   return new _M0TPC16string10StringView(self.str, self.start + start | 0, self.start + end | 0);
 }
@@ -987,7 +987,7 @@ function _M0MPB4Iter4IterGUsRPC14json4JsonEE(f, size_hint) {
   } else {
     const _Some = size_hint;
     const _n = _Some;
-    size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS489GUsRPC14json4JsonEE;
+    size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS497GUsRPC14json4JsonEE;
   }
   return new _M0TPB4IterGUsRPC14json4JsonEE(f, size_hint$2);
 }
@@ -998,7 +998,7 @@ function _M0MPB4Iter4IterGcE(f, size_hint) {
   } else {
     const _Some = size_hint;
     const _n = _Some;
-    size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS507GcE;
+    size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS515GcE;
   }
   return new _M0TPB4IterGcE(f, size_hint$2);
 }
@@ -1312,7 +1312,7 @@ function _M0MPC16string10StringView4find(self, str) {
   const pattern_len = str.end - str.start | 0;
   switch (pattern_len) {
     case 0: {
-      return _M0MPC16string10StringView4findN6constrS666;
+      return _M0MPC16string10StringView4findN6constrS680;
     }
     case 1: {
       return _M0MPC16string10StringView16find__code__unit(self, str.str.charCodeAt(str.start));
@@ -1759,7 +1759,7 @@ function _M0MPC16string10StringView17trim__end_2einner(self, chars) {
 function _M0MPC16string10StringView9trim__end(self, chars$46$opt) {
   let chars;
   if (chars$46$opt === undefined) {
-    chars = _M0MPC16string10StringView9trim__endN6recordS971;
+    chars = _M0MPC16string10StringView9trim__endN6recordS985;
   } else {
     const _Some = chars$46$opt;
     chars = _Some;
@@ -1772,7 +1772,7 @@ function _M0MPC16string6String12trim_2einner(self, chars) {
 function _M0MPC16string6String4trim(self, chars$46$opt) {
   let chars;
   if (chars$46$opt === undefined) {
-    chars = _M0MPC16string6String4trimN6recordS978;
+    chars = _M0MPC16string6String4trimN6recordS992;
   } else {
     const _Some = chars$46$opt;
     chars = _Some;
@@ -3172,7 +3172,7 @@ function _M0FP311yinghuayaya8moonlock12reachability5traceGRP411yinghuayaya8moonl
   _M0MPC15array5Array14rev__in__placeGRP411yinghuayaya8moonlock8examples9installer6ActionE(actions);
   return new _M0TP311yinghuayaya8moonlock12reachability5TraceGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(frames, actions);
 }
-function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP211yinghuayaya8moonlock8PositioncE(initial, successors, is_goal, max_states, max_transitions) {
+function _M0FP311yinghuayaya8moonlock12reachability21inspect__iter_2einnerGRP211yinghuayaya8moonlock8PositioncE(initial, successors, is_goal, max_states, max_transitions) {
   if (max_states < 1 || max_transitions < 0) {
     return new _M0DTPB6ResultGRP311yinghuayaya8moonlock12reachability6ReportGRP211yinghuayaya8moonlock8PositioncERP311yinghuayaya8moonlock12reachability5LimitE3Err(_M0DTP311yinghuayaya8moonlock12reachability5Limit13InvalidLimits__);
   }
@@ -3195,23 +3195,23 @@ function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP211yinghu
       if (is_goal(state)) {
         _M0MPC15array5Array4pushGiE(goals, head);
       } else {
-        const _bind$3 = successors(state);
-        const _bind$4 = _bind$3.len;
-        const _bind$5 = _bind$3.buf;
-        let _tmp = 0;
+        const _it = successors(state);
         while (true) {
-          const _ = _tmp;
-          if (_ < _bind$4) {
-            const _foreach_element = _bind$5[_];
-            const _action = _foreach_element._0;
-            const _next = _foreach_element._1;
+          const _bind$3 = _M0MPB4Iter4nextGUsRPC14json4JsonEE(_it);
+          if (_bind$3 === undefined) {
+            break;
+          } else {
+            const _Some = _bind$3;
+            const _x = _Some;
+            const _action = _x._0;
+            const _next = _x._1;
             if (edges >= max_transitions) {
               return new _M0DTPB6ResultGRP311yinghuayaya8moonlock12reachability6ReportGRP211yinghuayaya8moonlock8PositioncERP311yinghuayaya8moonlock12reachability5LimitE3Err(new _M0DTP311yinghuayaya8moonlock12reachability5Limit15TransitionLimit(max_transitions));
             }
             edges = edges + 1 | 0;
-            const _bind$6 = _M0MPB3Map3getGRP211yinghuayaya8moonlock8PositioniE(ids, _next);
+            const _bind$4 = _M0MPB3Map3getGRP211yinghuayaya8moonlock8PositioniE(ids, _next);
             let dest;
-            if (_bind$6 === undefined) {
+            if (_bind$4 === undefined) {
               const index = states.len;
               if (index >= max_states) {
                 return new _M0DTPB6ResultGRP311yinghuayaya8moonlock12reachability6ReportGRP211yinghuayaya8moonlock8PositioncERP311yinghuayaya8moonlock12reachability5LimitE3Err(new _M0DTP311yinghuayaya8moonlock12reachability5Limit10StateLimit(max_states));
@@ -3222,17 +3222,14 @@ function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP211yinghu
               _M0MPC15array5Array4pushGUicEE(predecessors, new _M0TPB5ArrayGiE([], 0));
               dest = index;
             } else {
-              const _Some = _bind$6;
-              dest = _Some;
+              const _Some$2 = _bind$4;
+              dest = _Some$2;
             }
             if (dest < 0 || dest >= predecessors.len) {
               $panic();
             }
             _M0MPC15array5Array4pushGiE(predecessors.buf[dest], head);
-            _tmp = _ + 1 | 0;
             continue;
-          } else {
-            break;
           }
         }
       }
@@ -3333,7 +3330,7 @@ function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP211yinghu
   }
   return new _M0DTPB6ResultGRP311yinghuayaya8moonlock12reachability6ReportGRP211yinghuayaya8moonlock8PositioncERP311yinghuayaya8moonlock12reachability5LimitE2Ok(new _M0TP311yinghuayaya8moonlock12reachability6ReportGRP211yinghuayaya8moonlock8PositioncE(states.len, edges, trapped_count, _M0FP311yinghuayaya8moonlock12reachability5traceGRP211yinghuayaya8moonlock8PositioncE(states, parents, first_goal), _M0FP311yinghuayaya8moonlock12reachability5traceGRP211yinghuayaya8moonlock8PositioncE(states, parents, first_trap)));
 }
-function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(initial, successors, is_goal, max_states, max_transitions) {
+function _M0FP311yinghuayaya8moonlock12reachability21inspect__iter_2einnerGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(initial, successors, is_goal, max_states, max_transitions) {
   if (max_states < 1 || max_transitions < 0) {
     return new _M0DTPB6ResultGRP311yinghuayaya8moonlock12reachability6ReportGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionERP311yinghuayaya8moonlock12reachability5LimitE3Err(_M0DTP311yinghuayaya8moonlock12reachability5Limit13InvalidLimits__);
   }
@@ -3356,23 +3353,23 @@ function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP411yinghu
       if (is_goal(state)) {
         _M0MPC15array5Array4pushGiE(goals, head);
       } else {
-        const _bind$3 = successors(state);
-        const _bind$4 = _bind$3.len;
-        const _bind$5 = _bind$3.buf;
-        let _tmp = 0;
+        const _it = successors(state);
         while (true) {
-          const _ = _tmp;
-          if (_ < _bind$4) {
-            const _foreach_element = _bind$5[_];
-            const _action = _foreach_element._0;
-            const _next = _foreach_element._1;
+          const _bind$3 = _M0MPB4Iter4nextGUsRPC14json4JsonEE(_it);
+          if (_bind$3 === undefined) {
+            break;
+          } else {
+            const _Some = _bind$3;
+            const _x = _Some;
+            const _action = _x._0;
+            const _next = _x._1;
             if (edges >= max_transitions) {
               return new _M0DTPB6ResultGRP311yinghuayaya8moonlock12reachability6ReportGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionERP311yinghuayaya8moonlock12reachability5LimitE3Err(new _M0DTP311yinghuayaya8moonlock12reachability5Limit15TransitionLimit(max_transitions));
             }
             edges = edges + 1 | 0;
-            const _bind$6 = _M0MPB3Map3getGRP411yinghuayaya8moonlock8examples9installer4PageiE(ids, _next);
+            const _bind$4 = _M0MPB3Map3getGRP411yinghuayaya8moonlock8examples9installer4PageiE(ids, _next);
             let dest;
-            if (_bind$6 === undefined) {
+            if (_bind$4 === undefined) {
               const index = states.len;
               if (index >= max_states) {
                 return new _M0DTPB6ResultGRP311yinghuayaya8moonlock12reachability6ReportGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionERP311yinghuayaya8moonlock12reachability5LimitE3Err(new _M0DTP311yinghuayaya8moonlock12reachability5Limit10StateLimit(max_states));
@@ -3383,17 +3380,14 @@ function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP411yinghu
               _M0MPC15array5Array4pushGUicEE(predecessors, new _M0TPB5ArrayGiE([], 0));
               dest = index;
             } else {
-              const _Some = _bind$6;
-              dest = _Some;
+              const _Some$2 = _bind$4;
+              dest = _Some$2;
             }
             if (dest < 0 || dest >= predecessors.len) {
               $panic();
             }
             _M0MPC15array5Array4pushGiE(predecessors.buf[dest], head);
-            _tmp = _ + 1 | 0;
             continue;
-          } else {
-            break;
           }
         }
       }
@@ -3493,6 +3487,12 @@ function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP411yinghu
     }
   }
   return new _M0DTPB6ResultGRP311yinghuayaya8moonlock12reachability6ReportGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionERP311yinghuayaya8moonlock12reachability5LimitE2Ok(new _M0TP311yinghuayaya8moonlock12reachability6ReportGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(states.len, edges, trapped_count, _M0FP311yinghuayaya8moonlock12reachability5traceGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(states, parents, first_goal), _M0FP311yinghuayaya8moonlock12reachability5traceGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(states, parents, first_trap)));
+}
+function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP211yinghuayaya8moonlock8PositioncE(initial, successors, is_goal, max_states, max_transitions) {
+  return _M0FP311yinghuayaya8moonlock12reachability21inspect__iter_2einnerGRP211yinghuayaya8moonlock8PositioncE(initial, (s) => _M0MPC15array5Array4iterGURP411yinghuayaya8moonlock8examples9installer6ActionRP411yinghuayaya8moonlock8examples9installer4PageEE(successors(s)), is_goal, max_states, max_transitions);
+}
+function _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(initial, successors, is_goal, max_states, max_transitions) {
+  return _M0FP311yinghuayaya8moonlock12reachability21inspect__iter_2einnerGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(initial, (s) => _M0MPC15array5Array4iterGURP411yinghuayaya8moonlock8examples9installer6ActionRP411yinghuayaya8moonlock8examples9installer4PageEE(successors(s)), is_goal, max_states, max_transitions);
 }
 function _M0IP211yinghuayaya8moonlock8PositionPB4Hash13hash__combine(_x_64, _x_65) {
   _M0IPC13int3IntPB4Hash13hash__combine(_x_64.cell, _x_65);
@@ -3705,7 +3705,7 @@ function _M0FP211yinghuayaya8moonlock5solve(board, budget) {
 }
 function _M0FP211yinghuayaya8moonlock11read__board(source) {
   if (source.length <= 2048) {
-    const lines = _M0MPB4Iter9to__arrayGsE(_M0MPB4Iter3mapGRPC16string10StringViewsE(_M0MPC16string10StringView5split(_M0MPC16string6String4trim(source, undefined), _M0FP211yinghuayaya8moonlock11read__boardN6recordS1669), (line) => _M0MPC16string10StringView9to__owned(_M0MPC16string10StringView9trim__end(line, undefined))));
+    const lines = _M0MPB4Iter9to__arrayGsE(_M0MPB4Iter3mapGRPC16string10StringViewsE(_M0MPC16string10StringView5split(_M0MPC16string6String4trim(source, undefined), _M0FP211yinghuayaya8moonlock11read__boardN6recordS1698), (line) => _M0MPC16string10StringView9to__owned(_M0MPC16string10StringView9trim__end(line, undefined))));
     if (lines.len > 0 && lines.len <= 16) {
       if (0 >= lines.len) {
         $panic();
@@ -4094,12 +4094,12 @@ function _M0FP411yinghuayaya8moonlock8examples9installer10successors(page, repai
       return new _M0TPB5ArrayGURP411yinghuayaya8moonlock8examples9installer6ActionRP411yinghuayaya8moonlock8examples9installer4PageEE([{ _0: 0, _1: _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Custom__ }, { _0: 1, _1: new _M0DTP411yinghuayaya8moonlock8examples9installer4Page5Quick(_custom_path_required && !repaired) }], 2);
     }
     case 1: {
-      return new _M0TPB5ArrayGURP411yinghuayaya8moonlock8examples9installer6ActionRP411yinghuayaya8moonlock8examples9installer4PageEE([_M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1764, _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1766], 2);
+      return new _M0TPB5ArrayGURP411yinghuayaya8moonlock8examples9installer6ActionRP411yinghuayaya8moonlock8examples9installer4PageEE([_M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1793, _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1795], 2);
     }
     case 2: {
       const _Quick = page;
       const _custom_path_required$2 = _Quick._0;
-      return new _M0TPB5ArrayGURP411yinghuayaya8moonlock8examples9installer6ActionRP411yinghuayaya8moonlock8examples9installer4PageEE([{ _0: 4, _1: new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Review(!_custom_path_required$2) }, _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1768], 2);
+      return new _M0TPB5ArrayGURP411yinghuayaya8moonlock8examples9installer6ActionRP411yinghuayaya8moonlock8examples9installer4PageEE([{ _0: 4, _1: new _M0DTP411yinghuayaya8moonlock8examples9installer4Page6Review(!_custom_path_required$2) }, _M0FP411yinghuayaya8moonlock8examples9installer10successorsN5tupleS1797], 2);
     }
     case 3: {
       const _Review = page;
@@ -4123,56 +4123,56 @@ function _M0FP411yinghuayaya8moonlock8examples9installer10successors(page, repai
 function _M0MP411yinghuayaya8moonlock8examples9installer6Action6button(self) {
   switch (self) {
     case 0: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1780;
+      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1809;
     }
     case 1: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1781;
+      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1810;
     }
     case 2: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1782;
+      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1811;
     }
     case 3: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1783;
+      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1812;
     }
     case 4: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1784;
+      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1813;
     }
     case 5: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1785;
+      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1814;
     }
     case 6: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1786;
+      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1815;
     }
     default: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1787;
+      return _M0MP411yinghuayaya8moonlock8examples9installer6Action6buttonN5tupleS1816;
     }
   }
 }
 function _M0MP411yinghuayaya8moonlock8examples9installer4Page7display(self) {
   switch (self.$tag) {
     case 0: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1789;
+      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1818;
     }
     case 1: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1790;
+      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1819;
     }
     case 2: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1791;
+      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1820;
     }
     case 3: {
       const _Review = self;
       const _x = _Review._0;
       if (_x === true) {
-        return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1792;
+        return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1821;
       } else {
-        return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1793;
+        return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1822;
       }
     }
     case 4: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1794;
+      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1823;
     }
     default: {
-      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1795;
+      return _M0MP411yinghuayaya8moonlock8examples9installer4Page7displayN5tupleS1824;
     }
   }
 }
@@ -4225,7 +4225,7 @@ function _M0FP411yinghuayaya8moonlock8examples9installer10path__json(trace) {
   }
 }
 function _M0FP411yinghuayaya8moonlock8examples9installer8diagnose(repaired) {
-  const analysis = _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(_M0FP411yinghuayaya8moonlock8examples9installer7initialN6constrS1761, (p) => _M0FP411yinghuayaya8moonlock8examples9installer10successors(p, repaired), _M0FP411yinghuayaya8moonlock8examples9installer8is__goal, 40000, 160000);
+  const analysis = _M0FP311yinghuayaya8moonlock12reachability15inspect_2einnerGRP411yinghuayaya8moonlock8examples9installer4PageRP411yinghuayaya8moonlock8examples9installer6ActionE(_M0FP411yinghuayaya8moonlock8examples9installer7initialN6constrS1790, (p) => _M0FP411yinghuayaya8moonlock8examples9installer10successors(p, repaired), _M0FP411yinghuayaya8moonlock8examples9installer8is__goal, 40000, 160000);
   if (analysis.$tag === 1) {
     const _Ok = analysis;
     const _r = _Ok._0;
@@ -4238,7 +4238,7 @@ function _M0FP411yinghuayaya8moonlock8examples9installer8diagnose(repaired) {
   }
 }
 function _M0FP411yinghuayaya8moonlock8examples9installer6replay(repaired, moves) {
-  let page = _M0FP411yinghuayaya8moonlock8examples9installer7initialN6constrS1761;
+  let page = _M0FP411yinghuayaya8moonlock8examples9installer7initialN6constrS1790;
   const labels = new _M0TPB5ArrayGsE([], 0);
   const _bind = moves.length;
   let _tmp = 0;

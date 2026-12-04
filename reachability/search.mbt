@@ -80,6 +80,25 @@ pub fn[S : Hash + Eq, A] inspect(
   max_states~ : Int32 = 40000,
   max_transitions~ : Int32 = 160000,
 ) -> Result[Report[S, A], Limit] {
+  inspect_iter(
+    initial,
+    successors=s => successors(s).iter(),
+    is_goal~,
+    max_states~,
+    max_transitions~,
+  )
+}
+
+///|
+/// Enumerate each successor lazily. An over-budget transition is observed,
+/// but not stored. This bounds consumption even for very high fan-out.
+pub fn[S : Hash + Eq, A] inspect_iter(
+  initial : S,
+  successors~ : (S) -> Iter[(A, S)],
+  is_goal~ : (S) -> Bool,
+  max_states~ : Int32 = 40000,
+  max_transitions~ : Int32 = 160000,
+) -> Result[Report[S, A], Limit] {
   if max_states < 1 || max_transitions < 0 {
     return Err(InvalidLimits)
   }

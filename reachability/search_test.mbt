@@ -198,3 +198,21 @@ test "4096 model/goal combinations match all-pairs shortest paths" {
     }
   }
 }
+
+///|
+test "lazy expansion stops at the edge budget even for an endless successor stream" {
+  let mut observed = 0
+  let result = @reachability.inspect_iter(
+    0,
+    successors=_ => {
+      Iter::repeat(0).map(s => {
+        observed += 1
+        ("loop", s)
+      })
+    },
+    is_goal=_ => false,
+    max_transitions=3,
+  )
+  assert_true(result is Err(TransitionLimit(3)))
+  assert_eq(observed, 4)
+}
