@@ -12,6 +12,8 @@ pub fn[S : Hash + Eq, A] inspect(S, successors~ : (S) -> Array[(A, S)], is_goal~
 
 pub fn[S : Hash + Eq, A] inspect_iter(S, successors~ : (S) -> Iter[(A, S)], is_goal~ : (S) -> Bool, max_states? : Int32, max_transitions? : Int32) -> Result[Report[S, A], Limit]
 
+pub fn[S : Eq, A : Eq] validate_trace(S, Array[S], Array[A], successors~ : (S) -> Array[(A, S)], is_goal~ : (S) -> Bool) -> Result[Unit, ReplayError]
+
 // Errors
 
 // Types and methods
@@ -20,6 +22,14 @@ pub(all) enum Limit {
   StateLimit(Int32)
   TransitionLimit(Int32)
   InvalidLimits
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReplayError {
+  InvalidLength
+  WrongInitialState
+  AfterGoal(Int32)
+  IllegalStep(Int32)
 }
 
 #derive(@debug.Debug)
