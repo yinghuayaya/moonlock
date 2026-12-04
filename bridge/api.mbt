@@ -21,3 +21,9 @@ pub fn inspect_installer(repaired : Bool) -> String {
 pub fn replay_installer(repaired : Bool, moves : String) -> String {
   @installer.replay(repaired, moves)
 }
+
+///|
+#export_name("inspectWorkflow")
+pub fn inspect_workflow(source : String) -> String {
+  @workflow.analyze(source).stringify()
+}

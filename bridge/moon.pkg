@@ -1,6 +1,7 @@
 import {
   "yinghuayaya/moonlock",
   "yinghuayaya/moonlock/examples/installer",
+  "yinghuayaya/moonlock/workflow",
 }
 
 pkgtype(kind: "foreign_library")

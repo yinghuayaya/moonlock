@@ -6,6 +6,8 @@ pub fn analyze(String) -> String
 
 pub fn inspect_installer(Bool) -> String
 
+pub fn inspect_workflow(String) -> String
+
 pub fn replay_installer(Bool, String) -> String
 
 pub fn walk(String, String) -> String
