@@ -43,12 +43,15 @@ moon work init myapp moonlock
 
 在 `myapp/moon.mod` 的模块依赖中加入 `import { "yinghuayaya/moonlock@0.2.0" }`，在调用包的 `moon.pkg` 导入 `yinghuayaya/moonlock/reachability`，然后在父目录运行 `moon test`。已有 `moon.work` 时用 `moon work use` 加入成员。也可以从 [GitHub Release](https://github.com/yinghuayaya/moonlock/releases/tag/v0.2.0) 下载 MoonBit 模块压缩包，解压到 `moonlock/`，按同样方式接入。已安装工具链后，工作区方式可以离线运行。
 
-## 一个库，两种卡死
+## 三个可运行的使用场景
 
 | 模型 | 如何复现 | 实际检查结果 |
 | --- | --- | --- |
 | [钥匙关卡](https://yinghuayaya.github.io/moonlock/) | 先花掉唯一的钥匙开宝箱，出口的锁门永远打不开 | 默认图 108 个可达状态，31 个卡死，最短反例 10 步。改成补给箱后 0 个卡死 |
 | [安装向导](https://yinghuayaya.github.io/moonlock/installer.html) | 自定义安装 → 返回 → 快速安装 → 跳过配置。此时用户只能在确认页与帮助页之间来回切换 | 10 个可达状态，2 个卡死。切换模式时清除过期的配置要求，7 个可达状态全部能完成 |
+| [申请审批](docs/models/approval.json) | 流程维护者检查退回修改后的申请能否再次审批。依次提交、退回修改、重新提交后，申请丢失评审人，只能添加备注 | 错误模型 5 个可达状态，2 个卡死。最短反例停在第 2 步「退回修改」，此时后续所有操作都无法通向通过；[修复模型](docs/models/approval-fixed.json)将重新提交的申请交回评审，4 个可达状态都能完成 |
+
+在仓库根目录运行 `node scripts/check-flow.mjs docs/models/approval.json` 可查看审批反例的状态和操作序列，进程退出码为 1。改用 `approval-fixed.json` 后退出码为 0。[命令行回归测试](scripts/verify-flow.mjs)对照两份模型逐步重放报告中的路线。
 
 向导可以手动操作、逐步回放和切换修复规则。它的状态是页面与校验标志，操作是按钮事件。关卡的状态是位置、钥匙与已使用物件，操作是移动。两个调用方都使用同一个泛型搜索。可分别查看[关卡适配代码](solver.mbt)、[向导转移规则](examples/installer/model.mbt)和[向导回归测试](examples/installer/installer_test.mbt)。
 

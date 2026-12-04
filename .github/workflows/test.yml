@@ -20,5 +20,6 @@ jobs:
       - run: node scripts/build.mjs
       - name: Verify shipped demo against rebuilt engine
         run: node scripts/verify-demo.mjs
+      - run: node scripts/verify-flow.mjs
       - name: Run the README test in a new downstream module
         run: node scripts/verify-package.mjs
