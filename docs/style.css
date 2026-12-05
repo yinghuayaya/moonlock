@@ -523,3 +523,11 @@ header nav {
   background: transparent;
   flex-wrap: wrap;
 }
+
+.license-footer {
+  text-align: center;
+  padding: 1rem;
+}
+.license-footer a {
+  color: var(--soft);
+}

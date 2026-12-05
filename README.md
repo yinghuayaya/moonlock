@@ -32,18 +32,18 @@ test "重试后仍然可以完成" {
 
 若给步骤 1 再加一个操作 `("跳过配置", 3)`，状态 3 没有出路，断言会失败并给出 `["继续", "跳过配置"]`。实际代码可直接用自己的枚举、结构体和状态转移函数。状态需要实现 `Hash + Eq`；断言还要求操作实现 `Debug`，便于在测试输出中显示操作。
 
-## 安装 v0.3.0
+## 安装 v0.3.1
 
-在自己模块的目录执行 `moon add yinghuayaya/moonlock@0.3.0`，然后使用上面的包导入与测试。[Mooncakes 模块](https://mooncakes.io/docs/yinghuayaya/moonlock@0.3.0) 提供版本与公开接口。
+在自己模块的目录执行 `moon add yinghuayaya/moonlock@0.3.1`，然后使用上面的包导入与测试。[Mooncakes 模块](https://mooncakes.io/docs/yinghuayaya/moonlock@0.3.1) 提供版本与公开接口。
 
 需要离线工作区时也可以使用 GitHub 上的固定版本。在一个父目录下放置自己的模块 `myapp/` 与本库：
 
 ```sh
-git clone --branch v0.3.0 --depth 1 https://github.com/yinghuayaya/moonlock.git
+git clone --branch v0.3.1 --depth 1 https://github.com/yinghuayaya/moonlock.git
 moon work init myapp moonlock
 ```
 
-在 `myapp/moon.mod` 的模块依赖中加入 `import { "yinghuayaya/moonlock@0.3.0" }`，在调用包的 `moon.pkg` 导入 `yinghuayaya/moonlock/reachability`，然后在父目录运行 `moon test`。已有 `moon.work` 时用 `moon work use` 加入成员。也可以从 [GitHub Release](https://github.com/yinghuayaya/moonlock/releases/tag/v0.3.0) 下载 MoonBit 模块压缩包，解压到 `moonlock/`，按同样方式接入。已安装工具链后，工作区方式可以离线运行。
+在 `myapp/moon.mod` 的模块依赖中加入 `import { "yinghuayaya/moonlock@0.3.1" }`，在调用包的 `moon.pkg` 导入 `yinghuayaya/moonlock/reachability`，然后在父目录运行 `moon test`。已有 `moon.work` 时用 `moon work use` 加入成员。也可以从 [GitHub Release](https://github.com/yinghuayaya/moonlock/releases/tag/v0.3.1) 下载 MoonBit 模块压缩包，解压到 `moonlock/`，按同样方式接入。已安装工具链后，工作区方式可以离线运行。
 
 ## 三个可运行的使用场景
 
@@ -84,4 +84,10 @@ npm start
 
 规模验证可运行 `node scripts/check-scale.mjs`。脚本用独立的拓扑计数核对 40,000 状态的长链、12,000 个分支的汇合图、没有出口的环，以及刚好达到或超过搜索预算的模型。每组预热一次，输出五次测量的中位耗时，计入模型解析、搜索和报告序列化。CI 用 `--verify` 校验结论与精确计数，不设机器相关的耗时门槛。
 
-采用 [MIT 许可证](LICENSE)。开发过程使用 AI 辅助实现、测试和文档编写。
+## 许可与上游归属
+
+Moonlock 的原创源码采用 [MIT 许可证](LICENSE)。开发过程使用 AI 辅助实现、测试和文档编写。
+
+浏览器演示分发的 `docs/engine.mjs` 含有 `moonbitlang/core` 的编译代码，包括 JSON 序列化与 Eisel-Lemire 数值转换。v0.3.1 使用 `moonc v1.0.0-rc1+3c0520448` 构建。仓库随引擎提供该版标准库的 Apache-2.0 全文和完整 NOTICE，其中包括 Go Authors 的署名与 BSD 条款。[随附 LICENSE](https://github.com/yinghuayaya/moonlock/blob/v0.3.1/docs/licenses/moonbit-core/LICENSE) · [随附 NOTICE](https://github.com/yinghuayaya/moonlock/blob/v0.3.1/docs/licenses/moonbit-core/NOTICE) · [对应上游版本](https://github.com/moonbitlang/core/tree/ab4083fb3a897ff1cc7f820fcad7429cf77fda95)
+
+构建脚本将这些文本连同项目 MIT 许可、编译器嵌入片段的 MIT 许可一起写入引擎开头。单独下载 JS 也能取得全文。CI 校验提交的引擎和重新生成的引擎，核对上游原件的 SHA-256。三个在线演示都可打开[许可与归属页面](https://yinghuayaya.github.io/moonlock/licenses.html)。

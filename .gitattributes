@@ -2,3 +2,5 @@
 *.mjs text eol=lf
 docs/engine.mjs linguist-generated=true
 docs/examples.mjs linguist-generated=true
+docs/licenses/moonbit-core/* -text
+docs/licenses/moonbit-compiler/MIT text eol=lf

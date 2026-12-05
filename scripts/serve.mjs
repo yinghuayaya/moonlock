@@ -11,17 +11,24 @@ const types = {
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
 };
+const noticeFiles = new Set([
+  "licenses/moonbit-core/LICENSE",
+  "licenses/moonbit-core/NOTICE",
+  "licenses/moonbit-compiler/MIT",
+]);
 const port = Number(process.env.PORT || 0);
 const server = http.createServer(async (req, res) => {
   const pathname = new URL(req.url, "http://localhost").pathname;
   const file = pathname === "/" ? "index.html" : pathname.slice(1);
-  if (!(/^[\w.-]+$/.test(file) || /^models\/[\w-]+\.json$/.test(file)) || !types[extname(file)]) {
+  const isAsset = /^[\w.-]+$/.test(file) || /^models\/[\w-]+\.json$/.test(file);
+  const contentType = noticeFiles.has(file) ? "text/plain; charset=utf-8" : isAsset && types[extname(file)];
+  if (!contentType) {
     res.writeHead(404).end();
     return;
   }
   try {
     const body = await readFile(fileURLToPath(new URL(file, assets)));
-    res.writeHead(200, { "Content-Type": types[extname(file)] }).end(body);
+    res.writeHead(200, { "Content-Type": contentType }).end(body);
   } catch {
     res.writeHead(404).end();
   }

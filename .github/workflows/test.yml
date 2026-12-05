@@ -13,11 +13,13 @@ jobs:
       - name: Install MoonBit
         run: |
           curl --fail --silent --show-error --location https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/moon-install.sh"
-          bash "$RUNNER_TEMP/moon-install.sh"
+          bash "$RUNNER_TEMP/moon-install.sh" '1.0.0-rc1+3c0520448'
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - run: moon test
       - run: moon test --target js
       - run: node scripts/build.mjs
+      - name: Check redistribution notices in the shipped and rebuilt engine
+        run: node scripts/verify-notices.mjs
       - name: Verify shipped demo against rebuilt engine
         run: node scripts/verify-demo.mjs
       - run: node scripts/verify-flow.mjs
