@@ -27,3 +27,9 @@ pub fn replay_installer(repaired : Bool, moves : String) -> String {
 pub fn inspect_workflow(source : String) -> String {
   @workflow.analyze(source).stringify()
 }
+
+///|
+#export_name("compareWorkflows")
+pub fn compare_workflows(baseline : String, candidate : String) -> String {
+  @workflowdiff.compare(baseline, candidate).stringify()
+}

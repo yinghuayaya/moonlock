@@ -34,3 +34,17 @@ for (const fixed of [false, true]) {
 for (const args of [[], [cli], [cli + ".missing"]]) {
   assert.equal(spawnSync(process.execPath, [cli, ...args]).status, 2);
 }
+
+const diff = fileURLToPath(new URL("./diff-flow.mjs", import.meta.url));
+const baseline = fileURLToPath(new URL("../docs/models/review-before.json", import.meta.url));
+const candidate = fileURLToPath(new URL("../docs/models/review-after.json", import.meta.url));
+for (const [files, code, status] of [
+  [[baseline, candidate], 1, "regression"],
+  [[baseline, baseline], 0, "no_regression"],
+  [[candidate, baseline], 0, "no_regression"],
+  [[baseline, diff], 2, "invalid"],
+]) {
+  const result = spawnSync(process.execPath, [diff, ...files], { encoding: "utf8" });
+  assert.equal(result.status, code, result.stderr);
+  assert.equal(JSON.parse(result.stdout).status, status);
+}

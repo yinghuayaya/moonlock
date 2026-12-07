@@ -4,6 +4,8 @@ package "yinghuayaya/moonlock/bridge"
 // Values
 pub fn analyze(String) -> String
 
+pub fn compare_workflows(String, String) -> String
+
 pub fn inspect_installer(Bool) -> String
 
 pub fn inspect_workflow(String) -> String

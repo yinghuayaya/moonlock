@@ -23,6 +23,11 @@ jobs:
       - name: Verify shipped demo against rebuilt engine
         run: node scripts/verify-demo.mjs
       - run: node scripts/verify-flow.mjs
+      - run: node scripts/verify-workflow-diff.mjs
+      - name: Compare the same workflows with MoonCTL 0.2.0
+        env:
+          MOON_REGISTRY_API: "1"
+        run: node scripts/compare-moonctl.mjs
       - run: node scripts/check-scale.mjs --verify
       - name: Run the README test in a new downstream module
         run: node scripts/verify-package.mjs

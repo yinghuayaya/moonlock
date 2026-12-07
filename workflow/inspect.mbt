@@ -1,14 +1,14 @@
 ///|
 /// An edge is [action, destination]. Array order breaks shortest-path ties.
 #derive(FromJson)
-priv struct Model {
+pub struct Model {
   initial : String
   goals : Array[String]
   states : Map[String, Array[(String, String)]]
 }
 
 ///|
-fn read_model(source : String) -> Model raise {
+pub fn read_model(source : String) -> Model raise {
   let model : Model = @json.from_json(
     @json.parse(source, reject_duplicate_keys=true),
   )

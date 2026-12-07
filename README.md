@@ -1,8 +1,20 @@
-# Moonlock · MoonBit 状态可达性测试库
+# Moonlock · MoonBit 工作流版本回归测试库
 
-**从每一个可达状态出发，用户都还有办法完成任务吗？** 给 Moonlock 一个初始状态、一个返回合法操作及后继状态的函数，以及一个目标条件，就能在 `moon test` 中检查这个问题。检查失败时可得到到达卡死状态的最短操作序列。核心库适用于可穷举的有限状态模型，仅依赖 MoonBit 标准库。
+**审批策略升级后，哪些以前能完成的操作开始让用户卡死？** 将旧版和新版规则交给 Moonlock，可以得到最短的共同操作序列、两边的状态轨迹，以及旧版原本可走的完成路线。模型允许同一操作有多个结果。单版本可达性断言也可继续在 `moon test` 中使用。
 
-[关卡编辑器](https://yinghuayaya.github.io/moonlock/) · [交互式安装向导](https://yinghuayaya.github.io/moonlock/installer.html) · [审批流程检查](https://yinghuayaya.github.io/moonlock/workflow.html) · [公开 API](reachability/pkg.generated.mbti) · [测试代码](reachability/search_test.mbt)
+[工作流版本对比](https://yinghuayaya.github.io/moonlock/diff.html) · [与 MoonCTL 的同模实验](https://github.com/yinghuayaya/moonlock/blob/v0.4.0/COMPARISON.md) · [关卡编辑器](https://yinghuayaya.github.io/moonlock/) · [交互式安装向导](https://yinghuayaya.github.io/moonlock/installer.html) · [审批流程检查](https://yinghuayaya.github.io/moonlock/workflow.html) · [公开 API](reachability/pkg.generated.mbti) · [测试代码](reachability/search_test.mbt)
+
+## 比较一次规则变更
+
+v0.4.0 增加工作流版本回归检查。给出变更前后的两份 JSON，Moonlock 自动找到两版都能执行、但新版失去完成路线的最短操作序列，并给出两侧状态轨迹及旧版的完成路线。
+
+以审批规则为例，旧版和新版都报告 5 个可达状态、1 个卡死状态，最短反例都是“暂挂”。比较版本后得到另一条路线“提交 → 加急复核”：旧版还有评审人，可继续执行“通过”，新版进入无人处理的队列。下列命令按预期以 1 退出。把第二个参数换成同一份旧版文件则以 0 退出。
+
+```sh
+node scripts/diff-flow.mjs docs/models/review-before.json docs/models/review-after.json
+```
+
+MoonBit 调用方可导入 `yinghuayaya/moonlock/workflowdiff`，使用 `compare(baseline_json, candidate_json)`。它返回 `regression`、`no_regression`、`invalid` 或 `limit`。单模型可完成性与最短反例同样可由 MoonCTL 检查。两版模型、MoonCTL 真实运行结果和差分的适用边界见[同模对照实验](https://github.com/yinghuayaya/moonlock/blob/v0.4.0/COMPARISON.md)。[在线比较两个版本](https://yinghuayaya.github.io/moonlock/diff.html)
 
 ## 把检查放进你的测试
 
@@ -32,18 +44,18 @@ test "重试后仍然可以完成" {
 
 若给步骤 1 再加一个操作 `("跳过配置", 3)`，状态 3 没有出路，断言会失败并给出 `["继续", "跳过配置"]`。实际代码可直接用自己的枚举、结构体和状态转移函数。状态需要实现 `Hash + Eq`；断言还要求操作实现 `Debug`，便于在测试输出中显示操作。
 
-## 安装 v0.3.1
+## 安装 v0.4.0
 
-在自己模块的目录执行 `moon add yinghuayaya/moonlock@0.3.1`，然后使用上面的包导入与测试。[Mooncakes 模块](https://mooncakes.io/docs/yinghuayaya/moonlock@0.3.1) 提供版本与公开接口。
+在自己模块的目录执行 `moon add yinghuayaya/moonlock@0.4.0`，然后使用上面的包导入与测试。[Mooncakes 模块](https://mooncakes.io/docs/yinghuayaya/moonlock@0.4.0) 提供版本与公开接口。
 
 需要离线工作区时也可以使用 GitHub 上的固定版本。在一个父目录下放置自己的模块 `myapp/` 与本库：
 
 ```sh
-git clone --branch v0.3.1 --depth 1 https://github.com/yinghuayaya/moonlock.git
+git clone --branch v0.4.0 --depth 1 https://github.com/yinghuayaya/moonlock.git
 moon work init myapp moonlock
 ```
 
-在 `myapp/moon.mod` 的模块依赖中加入 `import { "yinghuayaya/moonlock@0.3.1" }`，在调用包的 `moon.pkg` 导入 `yinghuayaya/moonlock/reachability`，然后在父目录运行 `moon test`。已有 `moon.work` 时用 `moon work use` 加入成员。也可以从 [GitHub Release](https://github.com/yinghuayaya/moonlock/releases/tag/v0.3.1) 下载 MoonBit 模块压缩包，解压到 `moonlock/`，按同样方式接入。已安装工具链后，工作区方式可以离线运行。
+在 `myapp/moon.mod` 的模块依赖中加入 `import { "yinghuayaya/moonlock@0.4.0" }`，在调用包的 `moon.pkg` 导入 `yinghuayaya/moonlock/reachability`，然后在父目录运行 `moon test`。已有 `moon.work` 时用 `moon work use` 加入成员。也可以从 [GitHub Release](https://github.com/yinghuayaya/moonlock/releases/tag/v0.4.0) 下载 MoonBit 模块压缩包，解压到 `moonlock/`，按同样方式接入。已安装工具链后，工作区方式可以离线运行。
 
 ## 三个可运行的使用场景
 
@@ -88,6 +100,6 @@ npm start
 
 Moonlock 的原创源码采用 [MIT 许可证](LICENSE)。开发过程使用 AI 辅助实现、测试和文档编写。
 
-浏览器演示分发的 `docs/engine.mjs` 含有 `moonbitlang/core` 的编译代码，包括 JSON 序列化与 Eisel-Lemire 数值转换。v0.3.1 使用 `moonc v1.0.0-rc1+3c0520448` 构建。仓库随引擎提供该版标准库的 Apache-2.0 全文和完整 NOTICE，其中包括 Go Authors 的署名与 BSD 条款。[随附 LICENSE](https://github.com/yinghuayaya/moonlock/blob/v0.3.1/docs/licenses/moonbit-core/LICENSE) · [随附 NOTICE](https://github.com/yinghuayaya/moonlock/blob/v0.3.1/docs/licenses/moonbit-core/NOTICE) · [对应上游版本](https://github.com/moonbitlang/core/tree/ab4083fb3a897ff1cc7f820fcad7429cf77fda95)
+浏览器演示分发的 `docs/engine.mjs` 含有 `moonbitlang/core` 的编译代码，包括 JSON 序列化与 Eisel-Lemire 数值转换。v0.4.0 使用 `moonc v1.0.0-rc1+3c0520448` 构建。仓库随引擎提供该版标准库的 Apache-2.0 全文和完整 NOTICE，其中包括 Go Authors 的署名与 BSD 条款。[随附 LICENSE](https://github.com/yinghuayaya/moonlock/blob/v0.4.0/docs/licenses/moonbit-core/LICENSE) · [随附 NOTICE](https://github.com/yinghuayaya/moonlock/blob/v0.4.0/docs/licenses/moonbit-core/NOTICE) · [对应上游版本](https://github.com/moonbitlang/core/tree/ab4083fb3a897ff1cc7f820fcad7429cf77fda95)
 
 构建脚本将这些文本连同项目 MIT 许可、编译器嵌入片段的 MIT 许可一起写入引擎开头。单独下载 JS 也能取得全文。CI 校验提交的引擎和重新生成的引擎，核对上游原件的 SHA-256。三个在线演示都可打开[许可与归属页面](https://yinghuayaya.github.io/moonlock/licenses.html)。

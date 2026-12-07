@@ -1,11 +1,11 @@
 name = "yinghuayaya/moonlock"
 
-version = "0.3.1"
+version = "0.4.0"
 
 repository = "https://github.com/yinghuayaya/moonlock"
 
 license = "MIT"
 
-description = "Test goal reachability in finite MoonBit models with shortest counterexample traces."
+description = "Detect goal-reachability regressions between workflow versions and replay shortest paired traces."
 
 readme = "README.md"

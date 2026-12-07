@@ -8,9 +8,17 @@ import {
 // Values
 pub fn analyze(String, max_states? : Int32, max_transitions? : Int32) -> @json.Json
 
+pub fn read_model(String) -> Model raise
+
 // Errors
 
 // Types and methods
+#derive(@json.FromJson)
+pub struct Model {
+  initial : String
+  goals : Array[String]
+  states : Map[String, Array[(String, String)]]
+}
 
 // Type aliases
 

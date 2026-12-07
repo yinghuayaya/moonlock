@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>工作流版本回归检查 · Moonlock</title>
+  <link rel="icon" href="key.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .versions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .versions textarea {line-height:1.45}
+    .diff-result {margin:1rem 0;overflow-wrap:anywhere}
+    .diff-result p {margin:.6rem 0}
+    @media(max-width:700px){.versions{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><div class="brand">Moonlock</div><nav aria-label="导航"><a href="workflow.html">单版本检查</a><a href="https://github.com/yinghuayaya/moonlock/blob/main/COMPARISON.md">MoonCTL 对照实验</a></nav></header>
+  <main>
+    <div class="intro"><div><h1>工作流版本回归检查</h1><p>审批规则改动后，哪些原本能完成的操作会卡死？示例只改变了“加急复核”的去向。</p></div></div>
+    <div class="versions">
+      <section class="workbench tools"><label for="before">旧版规则</label><textarea id="before" rows="13" spellcheck="false"></textarea></section>
+      <section class="workbench tools"><label for="after">新版规则</label><textarea id="after" rows="13" spellcheck="false"></textarea></section>
+    </div>
+    <div class="tools"><button id="compare" class="primary" disabled>比较两个版本</button> <button id="restore" disabled>将新版恢复为旧版规则</button></div>
+    <section class="workbench tools diff-result" aria-live="polite"><h2 id="verdict">正在载入审批规则…</h2><div id="evidence"></div></section>
+  </main>
+  <footer class="license-footer"><a href="licenses.html">浏览器引擎的开源许可与归属</a></footer>
+  <script type="module" src="diff.mjs"></script>
+</body>
+</html>

@@ -67,10 +67,20 @@ function verifyConsumer() {
   );
   writeFileSync(join(consumer, "moon.pkg"), blocks[0][1] + "\n");
   writeFileSync(join(consumer, "consumer_test.mbt"), blocks[1][1] + "\n");
+  const diffConsumer = join(consumer, "diff");
+  mkdirSync(diffConsumer);
+  writeFileSync(join(diffConsumer, "moon.pkg"), 'import { "yinghuayaya/moonlock/workflowdiff" } for "test"\n');
+  writeFileSync(join(diffConsumer, "diff_test.mbt"), `
+test "installed module compares two versions" {
+  let model =
+    #|{"initial":"i","goals":["g"],"states":{"i":[["next","g"]],"g":[]}}
+  assert_true(@workflowdiff.compare(model, model) is { "status": "no_regression", .. })
+}
+`);
   execFileSync("moon", ["work", "init", "myapp", "moonlock"], {
     cwd: workspace,
     stdio: "inherit",
   });
-  execFileSync("moon", ["test", "myapp"], { cwd: workspace, stdio: "inherit" });
+  execFileSync("moon", ["test", "myapp", "myapp/diff"], { cwd: workspace, stdio: "inherit" });
   console.log("Verified external consumer of", zip);
 }
